@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MATRIZ DE SEGUIMIENTO DE ACUERDOS</title>
+
+    <style>
+        /* ===== ESTILO GENERAL SAP ===== */
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #32363a;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: #354a5f;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        /* ===== CONTENEDOR ===== */
+        .container {
+            max-width: 95%;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: white;
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        /* ===== TABLA SAP ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        thead th {
+            background-color: #eef1f4;
+            color: #32363a;
+            font-weight: 600;
+            padding: 8px;
+            border: 1px solid #d1d7dc;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 6px;
+            border: 1px solid #d1d7dc;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        tbody tr:hover {
+            background-color: #eaf2fb;
+        }
+
+
+
+        /* ===== COLORES DE ESTADO ===== */
+        .estado-pendiente {
+            background-color: #fdecea; /* rojo claro */
+            color: #611a15;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .estado-desarrollo {
+            background-color: #fff4ce; /* amarillo claro */
+            color: #5c4400;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .estado-culminado {
+            background-color: #edf7ed; /* verde claro */
+            color: #1e4620;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* ===== BOTONES ===== */
+        .actions {
+            margin-top: 20px;
+        }
+
+        a.button {
+            background-color: #0a6ed1;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        a.button:hover {
+            background-color: #085caf;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #354a5f;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+    </style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
+<script>
+function abrirModal(acuerdoId, acuerdoDesc) {
+    document.getElementById('modal-acuerdo-id').value = acuerdoId;
+    document.getElementById('modal-acuerdo').innerText = acuerdoDesc;
+    document.getElementById('modal-avance').style.display = 'block';
+}
+
+function cerrarModal() {
+    document.getElementById('modal-avance').style.display = 'none';
+}
+</script>
+</head>
+
+
+
+<body>
+
+<header>
+    <h1>MATRIZ DE SEGUIMIENTO DE ACUERDOS Y/O COMPROMISOS</h1>
+    <div>Usuario: {{ request.user }}</div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <table>
+            <thead>
+
+                <tr>
+                    <td colspan="4"><b>MATRIZ DE SEGUIMIENTO</b></td>
+                </tr>
+                <tr>
+                    <!--<th>id</th>-->
+                    <th>N°</th>
+                    {% if user.is_superuser %}
+                    <th>Coordinador</th>
+                    {% endif %}
+                    <th>Acuerdo</th>
+                    <th>Instancia</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Actualizar</th>
+                    <th>Edit</th>   
+                </tr>
+            </thead>
+            <tbody>
+                {% for acuerdo in acuerdos %}
+                <tr>
+                    <!-- <td>{{ acuerdo.id }}</td>-->
+                    <td>{{ forloop.counter }}</td>
+                    {% if user.is_superuser %}
+                    <td>{{acuerdo.reunion.coordinador}}</td>
+                    {% endif %}
+                    <td>{{ acuerdo.descripcion }}</td>
+                    <td>{{ acuerdo.reunion.instancia}}</td>
+                    <td>{{ acuerdo.reunion.fecha|date:"d/m/Y" }}</td>
+                    <td class="
+                                {% if acuerdo.estado == 'Pendiente' %}
+                                    estado-pendiente
+                                {% elif acuerdo.estado == 'En proceso' %}
+                                    estado-desarrollo
+                                {% elif acuerdo.estado == 'Cumplido' %}
+                                    estado-culminado
+                                {% endif %}
+                            ">{{ acuerdo.estado }}</td>
+                    <td style="text-align:center;">
+                        <button class="button"
+                        onclick="abrirModal('{{ acuerdo.id }}', '{{ acuerdo.descripcion }}')">
+                        Actualizar
+                        </button>
+                    </td> 
+                    <td>
+                    <a href="{% url 'editar_reunion' acuerdo.reunion.id %}">
+                        ✏️
+                    </a>
+
+                    </td>
+                
+                    
+
+                </tr>
+
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="actions">
+            <a href="{% url 'Index' %}" class="button">← Regresar</a>
+        </div>
+
+
+    </div>
+</div>
+
+<footer>
+    © {{ now|date:"Y" }} - 
+</footer>
+
+<div id="modal-avance" style="
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.5);
+">
+
+    <div style="
+        background:white;
+        width:400px;
+        margin:10% auto;
+        padding:20px;
+        border-radius:6px;
+    ">
+
+        <h3>Registrar avance</h3>
+        <p id="modal-acuerdo"></p>
+
+        <form method="post" action="{% url 'registrar_avance' %}">
+            {% csrf_token %}
+            <input type="hidden" name="acuerdo_id" id="modal-acuerdo-id">
+
+            <label>Fecha</label><br>
+            <input type="date" name="fecha" required><br><br>
+
+            <label>Estado</label><br>
+            <select name="descripcion" required>
+                <option value="Pendiente">Pendiente</option>
+                <option value="En proceso">En proceso</option>
+                <option value="Cumplido">Cumplido</option>
+                <option value="No aplica">No aplica</option>
+            </select><br><br>
+    
+            <div style="text-align:right;">
+                <button type="button" onclick="cerrarModal()">Cancelar</button>
+                <button type="submit">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+</body> 

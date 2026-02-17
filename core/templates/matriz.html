@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Matriz de Planificación</title>
+
+    <style>
+        /* ===== ESTILO GENERAL SAP ===== */
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #32363a;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: #354a5f;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        /* ===== CONTENEDOR ===== */
+        .container {
+            max-width: 95%;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        /* ===== CARD ===== */
+        .card {
+            background: white;
+            border-radius: 6px;
+            padding: 20px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        /* ===== TABLA SAP ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        thead th {
+            background-color: #eef1f4;
+            color: #32363a;
+            font-weight: 600;
+            padding: 8px;
+            border: 1px solid #d1d7dc;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 6px;
+            border: 1px solid #d1d7dc;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+
+        tbody tr:hover {
+            background-color: #eaf2fb;
+        }
+
+        /* ===== BOTONES ===== */
+        .actions {
+            margin-top: 20px;
+        }
+
+        a.button {
+            background-color: #0a6ed1;
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        a.button:hover {
+            background-color: #085caf;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #354a5f;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+    </style>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+
+
+</head>
+
+
+
+<body>
+
+<header>
+    <h1>MATRIZ DE SEGUIMIENTO DE AGENDAS SECTORIALES TERRITORIALES</h1>
+    <div>Usuario: {{ request.user }}</div>
+</header>
+
+<div class="container">
+    <div class="card">
+        <table>
+            <thead>
+
+                <tr>
+                    <td colspan="12"><b>MATRIZ DE PLANIFICACIÓN ANUAL DE ACCIONES</b></td>
+                    <td colspan="12" align="center"><b>PROGRAMACION MESES</b></td>
+                </tr>
+                <tr>
+                    
+                    <th>Objetivo</th>
+                    <th>Servicio</th>
+                    <th>Problema</th>
+                    <th>Alternativa</th>
+                    <th>Acción</th>
+                    <th>Respondable</th>
+                    <th>Actores</th>
+                    <th>Unidad</th>
+                    <th>Meta</th>
+                    <th>Presupuesto</th>
+                    <th>M1</th>
+                    <th>M2</th>
+                    <th>M3</th>
+                    <th>M4</th>
+                    <th>M5</th>
+                    <th>M6</th>
+                    <th>M7</th>
+                    <th>M8</th>
+                    <th>M9</th>
+                    <th>M10</th>
+                    <th>M11</th>
+                    <th>M12</th>
+                    
+                    
+                </tr>
+            </thead>
+            <tbody>
+                {% for accion in acciones %}
+                <tr>
+                    
+                    <td>{{ accion.alternativa.problema.servicio.Objetivo.descripcion }}</td>
+                    <td>{{ accion.alternativa.problema.servicio.nombre }}</td>
+                    <td>{{ accion.alternativa.problema.descripcionp }}</td>
+                    <td>{{ accion.alternativa.descripcion }}</td>
+                    <td>{{ accion.descripcion }}</td>
+                    <td>{{ accion.encargado }}</td>
+                    <td>
+                        {% for actor in accion.actor_set.all %}
+                            {{ actor.nombre }}<br>
+                        {% empty %}
+                            Sin actores
+                        {% endfor %}
+                    </td>
+                    
+                    
+                    <td>{{ accion.unidad_medida }}</td>
+                    <td>{{ accion.meta }}</td>
+                    <td>{{ accion.ptto }}</td>
+
+                    <td>{{ accion.m01 }}</td>
+                    <td>{{ accion.m02 }}</td>
+                    <td>{{ accion.m03 }}</td>
+                    <td>{{ accion.m04 }}</td>
+                    <td>{{ accion.m05 }}</td>
+                    <td>{{ accion.m06 }}</td>
+                    <td>{{ accion.m07 }}</td>
+                    <td>{{ accion.m08 }}</td>
+                    <td>{{ accion.m09 }}</td>
+                    <td>{{ accion.m10 }}</td>
+                    <td>{{ accion.m11 }}</td>
+                    <td>{{ accion.m12 }}</td>
+
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="actions">
+            <a href="{% url 'Index' %}" class="button">← Regresar</a>
+            <a href="#" class="button" onclick="exportarPDF()">📄 Exportar PDF</a>
+        </div>
+
+
+    </div>
+</div>
+
+<footer>
+    © {{ now|date:"Y" }} - 
+</footer>
+
+<script>
+function exportarPDF() {
+    const { jsPDF } = window.jspdf;
+
+    const doc = new jsPDF({
+        orientation: 'landscape',
+        unit: 'mm',
+        format: 'a4'
+    });
+
+    doc.setFontSize(10);
+    doc.text('MATRIZ DE PLANIFICACIÓN ANUAL DE ACCIONES', 14, 10);
+
+    doc.autoTable({
+        html: 'table',
+        startY: 15,
+        theme: 'grid',
+        styles: {
+            fontSize: 7,
+            cellPadding: 2
+        },
+        headStyles: {
+            fillColor: [238, 241, 244],
+            textColor: 50
+        },
+        margin: { left: 5, right: 5 },
+        tableWidth: 'auto'
+    });
+
+    doc.save('matriz_planificacion.pdf');
+}
+</script>
+
+
+</body>
+</html>

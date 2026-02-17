@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Sistema de Gestión</title>
+
+    <style>
+        /* ===== ESTILO GENERAL SAP ===== */
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #32363a;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: #354a5f;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        /* ===== CONTENEDOR ===== */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* ===== TARJETAS ===== */
+        .card {
+            background: white;
+            border-radius: 6px;
+            padding: 30px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #0a6ed1;
+        }
+
+        /* ===== MENÚ ===== */
+        .menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .menu a {
+            display: block;
+            background-color: #0a6ed1;
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 4px;
+            font-size: 15px;
+            text-align: center;
+            transition: background-color 0.2s ease;
+        }
+
+        .menu a:hover {
+            background-color: #085caf;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #354a5f;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            margin-top: 60px;
+        }
+
+
+        header img {
+            height: 45px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .login-card {
+                flex-direction: column;
+            }
+
+            .login-image {
+                display: none;
+            }
+
+            .login-form {
+                width: 100%;
+            }
+
+            header {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+        
+    <h1>SISTEMA DE REGISTRO DE PARTICIPACION EN ESPACIOS DE ARTICULACIÓN TERRITORIAL</h1>
+    <div>Usuario: {{ request.user }}</div>
+
+    <div><ul class="menu"><a href="{% url 'logout' %}" style="color: white; text-decoration: none;">Cerrar sesión</a></ul></div>
+    <div><ul class="menu"><a href="{% url 'password_change' %}">Cambiar contraseña</a></ul></div>
+
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Menú Principal</h2>
+        <navigation>
+        <ul class="menu">
+
+            {% if es_coordinador %}
+                {% if not user.is_superuser %}
+                <li>
+                    <a href="{% url 'crear_reunion' %}">
+                        📅 Registro de Participación
+                    </a>
+                </li>
+                {% endif %}
+             
+                <li>
+                    <a href="{% url 'matriz_acuerdos' %}">
+                        📋 Seguimiento de acuerdos y/o compromisos
+                    </a>
+                </li>
+     
+            {% endif %}
+                <!--
+            {% if es_responsable %}
+                <li>
+                    <a href="{% url 'crear_problema' %}">
+                        📝 Registrar Problema - AST
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'matriz' %}">
+                        📊 Ver Matriz de seguimeinto - AST
+                    </a>
+                </li>
+            {% endif %}
+            -->
+            
+
+
+
+
+        </ul>
+        </navigation>
+    </div>
+
+
+
+
+
+</div>
+
+ 
+
+
+
+
+<footer>
+    © {{ now|date:"Y" }}
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Reunión</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            background-color: #f5f6fa;
+        }
+        .card-acuerdo {
+            border-left: 5px solid #0d6efd;
+        }
+        .required label::after {
+            content: " *";
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-4 mb-5">
+
+    <!-- TÍTULO -->
+    <div class="row mb-3">
+        <div class="col">
+            <h3 class="fw-bold">
+                ✏️ Editar Reunión
+            </h3>
+            <p class="text-muted mb-0">
+                Modifique los datos de la reunión y el estado de sus acuerdos
+            </p>
+        </div>
+    </div>
+
+    <!-- FORMULARIO -->
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <!-- ================= DATOS DE LA REUNIÓN ================= -->
+        <div class="card mb-4 shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <strong>Datos de la Reunión</strong>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <td>Instancia:</td>
+                        <td>{{reunion.instancia.nombre}}</td>
+                        <!-- valor real que se envía -->
+                        <input type="hidden"
+                            name="instancia"
+                            value="{{ reunion.instancia.id }}">
+                    </div>
+
+                    <div class="col-md-3">
+                        {{ reunion_form.fecha.label_tag }}
+                        {{ reunion_form.fecha }}
+                        {{ reunion_form.fecha.errors }}
+                    </div>
+
+                    
+                </div>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-3">
+                        Hora de inicio: 
+                        {{ reunion_form.horainicio }}
+                        {{ reunion_form.horainicio.errors }}
+                    </div>    
+
+                    <div class="col-md-3">
+                        Hora de fin:
+                        {{ reunion_form.horafin }}
+                        {{ reunion_form.horafin.errors }}
+                    </div>
+                
+                </div>
+
+                <div>
+                    <div class="col-md-4">
+                        <tr>
+                        Modalidad de convocatoria:
+                        {{ reunion_form.modConvocatoria }}
+                        {{ reunion_form.modConvocatoria.errors }}
+                        </tr>
+
+                        <tr>
+                        Modalidad de confimación:
+                        {{ reunion_form.modConfirmacion }}
+                        {{ reunion_form.modConfirmacion.errors }}
+                        </tr>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        {{ reunion_form.linkReunion.label_tag }}
+                        {{ reunion_form.linkReunion }}
+                        {{ reunion_form.linkReunion.errors }}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= ACUERDOS ================= -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white">
+                <strong>Acuerdos de la Reunión</strong>
+            </div>
+
+            <div class="card-body">
+
+                {{ acuerdo_formset.management_form }}
+
+                {% if acuerdo_formset.non_form_errors %}
+                    <div class="alert alert-danger">
+                        {{ acuerdo_formset.non_form_errors }}
+                    </div>
+                {% endif %}
+
+                {% for form in acuerdo_formset %}
+                    <div class="card mb-3 card-acuerdo">
+                        <div class="card-body">
+                                Acuerdo {{forloop.counter}}:
+                            <div class="row mb-2">
+                                
+                                <div class="col-md-9">
+                                    {{ form.descripcion.label_tag }}
+                                    {{ form.descripcion }}
+                                    {{ form.descripcion.errors }}
+                                </div>
+
+                                <div class="col-md-3">
+                                    {{ form.estado.label_tag }}
+                                    {{ form.estado }}
+                                    {{ form.estado.errors }}
+                                </div>
+                            </div>
+
+                            {{ form.id }}
+                        </div>
+                    </div>
+                {% empty %}
+                    <p class="text-muted">
+                        No existen acuerdos registrados para esta reunión.
+                    </p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ================= BOTONES ================= -->
+        <div class="d-flex justify-content-between mt-4">
+            <a href="{% url 'Index' %}" class="btn btn-outline-secondary">
+                ⬅ Volver
+            </a>
+
+            <button type="submit" class="btn btn-success">
+                💾 Guardar Cambios
+            </button>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar Sesión | Sistema de Gestión</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="xUMvUyDg-9bCmpci8i7HLgH-Yz5OV2cw1IkTtoY8SRI" />
+    <!--APLICATIVO DE PILOTO PARA PRUEBAS-->
+
+
+    <style>
+        /* ===== ESTILO GENERAL SAP / INSTITUCIONAL ===== */
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #32363a;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: #354a5f;
+            color: white;
+            padding: 12px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        header img {
+            height: 45px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        /* ===== CONTENEDOR LOGIN ===== */
+        .login-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 6px;
+            box-shadow: 0 1px 6px rgba(0,0,0,0.15);
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* ===== IMAGEN LATERAL ===== */
+        .login-image {
+            width: 45%;
+            background-color: #eef1f5;
+        }
+
+        .login-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== FORMULARIO ===== */
+        .login-form {
+            width: 55%;
+            padding: 35px;
+        }
+
+        .login-form h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #0a6ed1;
+            text-align: center;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            width: 100%;
+            background-color: #0a6ed1;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #085caf;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #354a5f;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .login-card {
+                flex-direction: column;
+            }
+
+            .login-image {
+                display: none;
+            }
+
+            .login-form {
+                width: 100%;
+            }
+
+            header {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <!-- LOGO POR URL -->
+
+    <h1>ARTICULACION TERRITORIAL</h1>
+</header>
+
+<div class="login-container">
+    <div class="login-card">
+
+
+        
+        <!-- IMAGEN LATERAL POR URL -->
+        <div class="login-image">
+            <img src="https://i.blogs.es/5c3d68/forms/1366_2000.webp"
+                 alt="Imagen Institucional">
+        </div>
+
+        <div>
+            <h1>INGRESO A PILOTO DEL SISTEMA DE REGISTRO</h1>
+            <div class="actions">
+            <a href="{% url 'login' %}" class="button">ENTRAR</a>
+            </div>
+        </div>
+    
+
+            
+
+
+    </div>
+</div>
+
+<footer>
+    © {{ now|date:"Y" }} - Sistema de Gestión Institucional
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Reunión</title>
+
+<style>
+    /* ===== ESTILO GENERAL INSTITUCIONAL ===== */
+    body {
+        margin: 0;
+        padding: 30px;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background-color: #e5e7ea; /* plomo claro */
+        color: #2c2c2c;
+    }
+
+    /* ===== ENCABEZADO ===== */
+    h2 {
+        background-color: #b5121b; /* rojo institucional */
+        color: white;
+        padding: 15px 20px;
+        border-radius: 6px;
+        font-size: 18px;
+        margin-bottom: 25px;
+    }
+
+    h3 {
+        margin: 8px 0;
+        font-size: 14px;
+        font-weight: normal;
+    }
+
+    h4 {
+        margin-bottom: 10px;
+        color: #b5121b;
+    }
+
+    h5 {
+        margin-top: 15px;
+        margin-bottom: 5px;
+        color: #555;
+    }
+
+    /* ===== FIELDSET ===== */
+    fieldset {
+        border: 1px solid #d1d1d1;
+        background-color: #ffffff;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 6px;
+    }
+
+    legend {
+        font-weight: bold;
+        color: #b5121b;
+        padding: 0 10px;
+        font-size: 14px;
+    }
+
+    /* ===== INPUTS ===== */
+    input, select, textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 4px;
+        font-size: 13px;
+        border: 1px solid #c5c5c5;
+        border-radius: 4px;
+        background-color: #fff;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    /* ===== ACUERDOS ===== */
+    .acuerdo-box {
+        border: 1px dashed #bdbdbd;
+        background-color: #fafafa;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+    }
+
+    /* ===== BOTONES ===== */
+    button {
+        background-color: #b5121b;
+        color: white;
+        border: none;
+        padding: 10px 18px;
+        font-size: 13px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #8f0f15;
+    }
+
+    /* ===== BOTÓN LINK ===== */
+    .actions {
+        margin-top: 25px;
+    }
+
+    a.button {
+        background-color: #6c757d;
+        color: white;
+        text-decoration: none;
+        padding: 8px 16px;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+
+    a.button:hover {
+        background-color: #5a6268;
+    }
+
+    /* ===== DATOS INSTANCIA ===== */
+    #datos-instancia {
+        background-color: #f4f4f4;
+        border-left: 4px solid #b5121b;
+        padding: 10px 15px;
+        border-radius: 4px;
+        font-size: 13px;
+    }
+
+    legend {
+    font-weight: 600;
+    font-size: 22px;        /* 🔼 tamaño del texto */
+    color: #b5121b;
+    padding: 4px 14px;
+    background-color: #f2dede; /* rojo muy suave */
+    border-radius: 4px;
+    
+    }
+
+/* ===== OBJETIVOS – CHECKBOX ORDENADOS ===== */
+.acuerdo-box ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.acuerdo-box li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.acuerdo-box input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+}
+
+.acuerdo-box label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<h2><b>Registro de Participación de los CE en Instancias de Articulación y/o Espacios de Coordinación Priorizados - 2026</b></h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <!-- ================= Datos User ================= -->
+    <fieldset>
+    <legend>DATOS GENERALES</legend>
+    <h3>Usuario: {{ user.username }}</h3>
+    <h3>Nombre: {{ coordinador.nombresApellidos }}</h3>
+    <h3>Departamento: {{ coordinador.departamento }}</h3>
+    </fieldset>
+    <!-- ================= REUNIÓN ================= -->
+    <fieldset>
+    <legend>SECCIÓN SOBRE  INSTANCIAS DE ARTICULACIÓN Y/O ESPACIOS DE COORDINACIÓN</legend>
+    <h3><b>Instancias de articulación y/o espacios de coordinación creados y/o reconocidos de manera formal  (Ordenanza, Resolución).</b></h3>
+    <h3>Espacio/instancia/mesa de articulación y/o coordinación:
+        {{ reunion_form.instancia }}
+    </h3>
+
+    <div id="datos-instancia" style="margin-top:10px; display:none;">
+       <!--  <p><strong>Nombre:</strong> <span id="instancia-nombre"></span></p>-->
+        <p><strong>Norma de creación y/o conformación  del  espacio y/o instancia:</strong> <span id="instancia-norma"></span></p>
+        <p><strong>Temporalidad del funcionamiento del espacio y/o instancia:</strong> <span id="instancia-temporal"></span></p>
+        <p><strong>Entidad responsable de la Secretaría Técnica del espacio y/o instancia:</strong> <span id="instancia-entidad"></span></p>
+        <p><strong>CE cuenta con acreditación :</strong> <span id="instancia-acreditacion"></span></p>
+    </div>
+    </fieldset>
+
+    <fieldset>   
+        <legend>SECCIÓN CONVOCATORIA</legend>
+        <H3><b>Indicar la modalidad de convocatoria y de confirmación del CE a la reunión</b></H3>
+        <h3>Modalidad de convocatoria a la reunión:{{ reunion_form.modConvocatoria }}</h3>
+        <h3>Modalidad de confirmación de participación:{{ reunion_form.modConfirmacion }}</h3>
+    </fieldset>
+
+    <fieldset> 
+        <legend>SECCIÓN DE PARTICIPACIÓN EN LA REUNIÓN</legend>
+        <h3><b>Señalar la fecha de la reunión, hora de inicio y termino.</b></h3>
+        <h3>Fecha de la reunión:{{ reunion_form.fecha }}</h3>
+        <h3>Hora de inicio:{{ reunion_form.horainicio }}</h3>
+        <h3>Hora de término:{{ reunion_form.horafin }}</h3>
+    </fieldset>
+    
+   
+
+    <!-- ================= ACUERDOS ================= -->
+    
+    <fieldset> 
+    <legend>ACUERDOS DE LA REUNIÓN</legend>
+    <h3><b>Definición: Un acuerdo es una decisión tomada entre dos o más personas, asociaciones o entidades, como resultado de un proceso de negociación y deliberación sobre un asunto concreto.  </b></h3>
+    <h3>Registrar los principales acuerdos de la reunión que contribuyen en la implementación de la PNDIS</h3>
+    {{ acuerdo_formset.management_form }}
+
+    <div id="acuerdos-container">
+        {% for form in acuerdo_formset %}
+            <div class="acuerdo-box">
+                <h4>Acuerdo {{ forloop.counter }}</h4>
+
+                
+                {{ form.descripcion }}
+
+                <br><br>
+
+                {{ form.estado.label_tag }}
+                {{ form.estado }}
+
+                <h5>Objetivo (s) prioritarios de la PNDIS que contribuyen a los acuerdos asumidos</h5>
+                {{ form.objetivos }}
+
+            <!-- {% if form.DELETE %}
+                    <br>
+                    {{ form.DELETE }} Eliminar-->
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- ======= FORM VACÍO (JS) ======= -->
+    <div id="empty-form" style="display:none;">
+        <div class="acuerdo-box">
+            <h4>Nuevo Acuerdo</h4>
+
+            {{ acuerdo_formset.empty_form.descripcion.label_tag }}
+            {{ acuerdo_formset.empty_form.descripcion }}
+
+            <br><br>
+
+           <!-- {{ acuerdo_formset.empty_form.estado.label_tag }}
+            {{ acuerdo_formset.empty_form.estado }}-->
+
+            <h5>Objetivo (s) prioritarios de la PNDIS que contribuyen a los acuerdos asumidos</h5>
+            {{ acuerdo_formset.empty_form.objetivos }}
+        </div>
+    </div>
+
+    <button type="button" onclick="agregarAcuerdo()">➕ Agregar acuerdo</button>
+
+    <br><br>
+    </fieldset> 
+
+    
+    <fieldset> 
+        <legend>Medios de Verificación</legend>
+        <h3><b>Adjuntar el Link para descargar los medios de Verificación(acta, listas de asistencia, fotos u otros)</b></h3>
+        <h3>Link:{{ reunion_form.linkReunion }}</h3>
+    </fieldset>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    <button type="submit" onclick="this.disabled=true; this.form.submit();">💾 Guardar Reunión</button>
+    
+    <div class="actions">
+            <a href="{% url 'Index' %}" class="button">← Regresar</a>
+    </div>
+</form>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+function agregarAcuerdo() {
+    const totalForms = document.getElementById('id_acuerdo-TOTAL_FORMS');
+    const formCount = parseInt(totalForms.value);
+
+    let emptyFormHtml = document.getElementById('empty-form').innerHTML;
+    emptyFormHtml = emptyFormHtml.replace(/__prefix__/g, formCount);
+
+    document.getElementById('acuerdos-container')
+        .insertAdjacentHTML('beforeend', emptyFormHtml);
+
+    totalForms.value = formCount + 1;
+}
+
+// ================= CARGA DATOS DE INSTANCIA =================
+    document.addEventListener('DOMContentLoaded', function () {
+        const instanciaSelect = document.getElementById('id_instancia');
+
+        instanciaSelect.addEventListener('change', function () {
+            const instanciaId = this.value;
+
+            // 👉 NUEVA INSTANCIA
+            if (instanciaId === 'nueva') {
+                document.getElementById('modal-instancia').style.display = 'block';
+                this.value = '';
+                document.getElementById('datos-instancia').style.display = 'none';
+                return;
+            }
+
+
+            if (!instanciaId) {
+                document.getElementById('datos-instancia').style.display = 'none';
+                return;
+            }
+
+            fetch(`/Coordinado/ajax/datos-instancia/?instancia_id=${instanciaId}`)
+                .then(response => response.json())
+                .then(data => {
+                    console.log(data); // 👈 útil para depurar
+
+                    if (data.nombre) {
+                        //document.getElementById('instancia-nombre').innerText = data.nombre;
+                        document.getElementById('instancia-norma').innerText = data.norma;
+                        document.getElementById('instancia-temporal').innerText = data.temporal ? 'Temporal' : 'Permanente';
+                        document.getElementById('instancia-entidad').innerText = data.entidad;
+                        document.getElementById('instancia-acreditacion').innerText = data.acreditacion ? 'Sí' : 'No';
+                        document.getElementById('datos-instancia').style.display = 'block';
+                    }
+                });
+        });
+    });
+
+
+
+function verificarInstancia() {
+    const select = document.getElementById("instancia-select");
+    if (select.value === "nueva") {
+        document.getElementById("modal-instancia").style.display = "block";
+        select.value = ""; // limpia selección
+    }
+}
+function cerrarModalInstancia() {
+    document.getElementById("modal-instancia").style.display = "none";
+}
+
+
+
+
+</script>
+
+
+<!--modal nueva instancia-->
+
+<div id="modal-instancia" style="
+    display:none;
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:rgba(0,0,0,0.5);
+    z-index:9999;
+">
+
+    <div style="
+        background:white;
+        width:500px;
+        max-width:90%;
+        max-height:80vh;
+        margin:auto;
+        margin-top:5vh;
+        padding:20px;
+        border-radius:8px;
+        overflow-y:auto;
+        box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    ">
+        <h3>Registrar nueva instancia</h3>
+
+        <form method="post" action="{% url 'crear_instancia' %}">
+            {% csrf_token %}
+            
+            <label>Nombre de la instancia</label><br>
+            <select type="text" name="nombre" required style="width:100%;">
+                <option value='ATENCIÓN DEL PUEBLO AFROPERUANO, EN CONCORDANCIA A LA POLÍTICA NACIONAL DEL PUEBLO AFROPERUANO AL 2030'>ATENCIÓN DEL PUEBLO AFROPERUANO, EN CONCORDANCIA A LA POLÍTICA NACIONAL DEL PUEBLO AFROPERUANO AL 2030</option>
+                <option value='COMISIÓN MULTISECTORIAL CONTRA LA TRATA DE PERSONAS Y TRÁFICO ILÍCITO DE MIGRANTES-CRMCTPTIM'>COMISIÓN MULTISECTORIAL CONTRA LA TRATA DE PERSONAS Y TRÁFICO ILÍCITO DE MIGRANTES-CRMCTPTIM</option>
+                <option value='COMISIÓN MULTISECTORIAL DE TRABAJO PARA ACCESO A BECA 18'>COMISIÓN MULTISECTORIAL DE TRABAJO PARA ACCESO A BECA 18</option>
+                <option value='COMITÉ DE COMUNIDADES CAMPESINAS Y PUEBLOS ORIGINARIOS -CORRECAM'>COMITÉ DE COMUNIDADES CAMPESINAS Y PUEBLOS ORIGINARIOS -CORRECAM</option>
+                <option value='COMITÉ DE COORDINACIÓN INTERINSTITUCIONAL DE ESTADÍSTICA -CCOIDE'>COMITÉ DE COORDINACIÓN INTERINSTITUCIONAL DE ESTADÍSTICA -CCOIDE</option>
+                <option value='COMITÉ DE PREVENCIÓN Y GESTIÓN DE CONFLICTOS SOCIALES'>COMITÉ DE PREVENCIÓN Y GESTIÓN DE CONFLICTOS SOCIALES</option>
+                <option value='COMITÉ MULTIACTOR ALLYN MIKUY'>COMITÉ MULTIACTOR ALLYN MIKUY</option>
+                <option value='COMITÉ REGIONAL DE GESTIÓN AGRARIA'>COMITÉ REGIONAL DE GESTIÓN AGRARIA</option>
+                <option value='COMITE REGIONAL MULTISECTORIAL EN FAVOR DEL DESARROLLO INFANTIL TEMPRANO'>COMITE REGIONAL MULTISECTORIAL EN FAVOR DEL DESARROLLO INFANTIL TEMPRANO</option>
+                <option value='COMITÉ TÉCNICO MULTISECTORIAL REGIONAL'>COMITÉ TÉCNICO MULTISECTORIAL REGIONAL</option>
+                <option value='CONSEJO  PARTICIPATIVO REGIONAL DE EDUCACIÓN - COPARE'>CONSEJO  PARTICIPATIVO REGIONAL DE EDUCACIÓN - COPARE</option>
+                <option value='CONSEJO REGIONAL DE  AGUA Y SANEAMIENTO -CREAS'>CONSEJO REGIONAL DE  AGUA Y SANEAMIENTO -CREAS</option>
+                <option value='CONSEJO REGIONAL DE LA PERSONA ADULTA MAYOR -COREPAM'>CONSEJO REGIONAL DE LA PERSONA ADULTA MAYOR -COREPAM</option>
+                <option value='CONSEJO REGIONAL DE SALUD -CRS'>CONSEJO REGIONAL DE SALUD -CRS</option>
+                <option value='CONSEJO REGIONAL DE SEGURIDAD ALIMENTARIA Y NUTRICIONAL'>CONSEJO REGIONAL DE SEGURIDAD ALIMENTARIA Y NUTRICIONAL</option>
+                <option value='CONSEJO REGIONAL DE TRABAJO Y PROMOCIÓN DEL EMPLEO'>CONSEJO REGIONAL DE TRABAJO Y PROMOCIÓN DEL EMPLEO</option>
+                <option value='CONSEJO REGIONAL DEL PLAN INTEGRAL DE REPARACIONES'>CONSEJO REGIONAL DEL PLAN INTEGRAL DE REPARACIONES</option>
+                <option value='CONSEJO REGIONAL PERSONAS CON DISCAPACIDAD -COREDIS'>CONSEJO REGIONAL PERSONAS CON DISCAPACIDAD -COREDIS</option>
+                <option value='CONSEJO REGIONAL POR LOS NIÑOS, NIÑAS Y ADOLESCENTES -CORENNA'>CONSEJO REGIONAL POR LOS NIÑOS, NIÑAS Y ADOLESCENTES -CORENNA</option>
+                <option value='EQUIPO GESTIÓN DEL “PLAN MULTISECTORIAL DE REDUCCIÓN DE ANEMIA Y DESNUTRICIÓN CRÓNICA INFANTIL -REGIÓN HUANCAVELICA 2023-2030”'>EQUIPO GESTIÓN DEL “PLAN MULTISECTORIAL DE REDUCCIÓN DE ANEMIA Y DESNUTRICIÓN CRÓNICA INFANTIL -REGIÓN HUANCAVELICA 2023-2030”</option>
+                <option value='EQUIPO TÉCNICO REGIONAL- FORMULACIÓN DE LA POLÍTICA REGIONAL DE LA JUVENTUD'>EQUIPO TÉCNICO REGIONAL- FORMULACIÓN DE LA POLÍTICA REGIONAL DE LA JUVENTUD</option>
+                <option value='INSTANCIA DE ARTICULACIÓN REGIONAL-IAR'>INSTANCIA DE ARTICULACIÓN REGIONAL-IAR</option>
+                <option value='INSTANCIA DE CONCERTACIÓN DE LUCHA CONTRA LA VIOLENCIA DE LA MUJER Y FAMILIA'>INSTANCIA DE CONCERTACIÓN DE LUCHA CONTRA LA VIOLENCIA DE LA MUJER Y FAMILIA</option>
+                <option value='MESA DE CONCERTACIÓN DE LUCHA CONTRA LA POBREZA -MCLCP'>MESA DE CONCERTACIÓN DE LUCHA CONTRA LA POBREZA -MCLCP</option>
+                <option value='MESA DE TRABAJO INTERSECTORIAL PARA LA GESTIÓN MIGRATORIA'>MESA DE TRABAJO INTERSECTORIAL PARA LA GESTIÓN MIGRATORIA</option>
+                <option value='MESA MULTISECTORIAL DE ATENCIÓN A COMUNIDADES NATIVAS'>MESA MULTISECTORIAL DE ATENCIÓN A COMUNIDADES NATIVAS</option>
+                <option value='MESA TÉCNICA ESPECIALIZADA PARA EL FORTALECIMIENTO DE LAS FAMILIAS EN LA REGIÓN JUNÍN'>MESA TÉCNICA ESPECIALIZADA PARA EL FORTALECIMIENTO DE LAS FAMILIAS EN LA REGIÓN JUNÍN</option>
+                <option value='MESA TÉCNICA MULTISECTORIAL REGIONAL DE AGUA Y SANEAMIENTO'>MESA TÉCNICA MULTISECTORIAL REGIONAL DE AGUA Y SANEAMIENTO</option>
+                <option value='PLATAFORMA REGIONAL DE DEFENSA CIVIL'>PLATAFORMA REGIONAL DE DEFENSA CIVIL</option>
+            </select>
+                <br><br>
+
+
+
+
+
+
+            <!--<label>Descripción</label><br>-->
+            <!--<textarea name="descripcion" rows="3" style="width:100%;"></textarea><br><br>-->
+
+            <label>Norma de creación y/o conformación del espacio y/o instancia</label><br>
+            <input type="text" name="norma" required style="width:100%;"><br><br>
+
+
+
+            <label>Temporalidad del funcionamiento del espacio y/o instancia</label><br>
+            <select name="temporal" required style="width:100%;">
+                <option value="True">Temporal</option>
+                <option value="False">Permanente</option>
+            </select><br><br>
+            <label>Entidad responsable de la Secretaría Técnica del espacio y/o instancia</label><br>
+            <select type="text" name="entidad" required style="width:100%;">
+                <option value='Gerencia Provincial de Desarrollo Social o afines'>Gerencia Provincial de Desarrollo Social o afines</option>
+                <option value='Gerencia Regional de Desarrollo Social o afines'>Gerencia Regional de Desarrollo Social o afines</option>
+                <option value='Gerencia Regional de Salud/Dirección Regional de Salud'>Gerencia Regional de Salud/Dirección Regional de Salud</option>
+                <option value='INDECI'>INDECI</option>
+                <option value='INEI'>INEI</option>
+                <option value='MCLCP'>MCLCP</option>
+                <option value='Oficina Regional de Seguridad Ciudadana, Defensa Nacional'>Oficina Regional de Seguridad Ciudadana, Defensa Nacional</option>
+                <option value='Secretaría de Descentralización - PCM'>Secretaría de Descentralización - PCM</option>
+                <option value='Secretaría de Gestión Social y Dialogo - PCM'>Secretaría de Gestión Social y Dialogo - PCM</option>
+                <option value='Otro'>Otro</option>
+              </select>
+                 <br><br>
+
+
+
+
+
+
+            <label>¿El CE cuenta con acreditación?</label><br>
+            <select name="acreditacion" required style="width:100%;">
+                <option value="True">Sí</option>
+                <option value="False">No</option>
+            </select><br><br>
+            
+
+            <div style="text-align:right;">
+                <button type="button" onclick="cerrarModalInstancia()">Cancelar</button>
+                <button type="submit">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+</body>
+</html>
